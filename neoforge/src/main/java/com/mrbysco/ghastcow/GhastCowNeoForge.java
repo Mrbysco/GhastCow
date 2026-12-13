@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 public class GhastCowNeoForge {
 
 	public GhastCowNeoForge(IEventBus eventBus, Dist dist, ModContainer container) {
-		container.registerConfig(ModConfig.Type.COMMON, GhowConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, GhowConfig.commonSpec);
 
 		CommonClass.init();
 
