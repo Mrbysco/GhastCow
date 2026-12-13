@@ -4,17 +4,19 @@ import com.mrbysco.ghastcow.callback.LivingDeathCallback;
 import com.mrbysco.ghastcow.config.GhowConfig;
 import com.mrbysco.ghastcow.entity.GhastCow;
 import com.mrbysco.ghastcow.registration.ModEntities;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.InteractionResult;
-import net.neoforged.fml.config.ModConfig;
 
 public class GhastCowFabric implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON, GhowConfig.commonSpec);
+		ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.LOCAL, GhowConfig.commonSpec);
+		ConfigScreenFactoryRegistry.INSTANCE.register(Constants.MOD_ID);
 
 		CommonClass.init();
 

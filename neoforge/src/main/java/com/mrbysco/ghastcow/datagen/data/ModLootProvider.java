@@ -1,7 +1,7 @@
 package com.mrbysco.ghastcow.datagen.data;
 
 import com.mrbysco.ghastcow.registration.ModEntities;
-import com.mrbysco.ghastcow.registration.RegistryObject;
+import net.minecraft.core.Holder;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlags;
@@ -48,8 +48,8 @@ public class ModLootProvider {
 		}
 
 		@Override
-		protected Stream<EntityType<?>> getKnownEntityTypes() {
-			return ModEntities.ENTITY_TYPES.getEntries().stream().map(RegistryObject::get);
+		protected Stream<Holder.Reference<EntityType<?>>> getKnownEntityTypes() {
+			return ModEntities.ENTITY_TYPES.getEntries().stream().map((regOb) -> (Holder.Reference<EntityType<?>>)regOb.asHolder());
 		}
 	}
 }

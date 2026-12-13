@@ -291,17 +291,17 @@ public class GhastCow extends FlyingMonster implements RangedAttackMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return this.getSoundSet().ambientSound().value();
+		return this.getSoundSet().ambientSound().orElseThrow().value();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return this.getSoundSet().hurtSound().value();
+		return this.getSoundSet().hurtSound().orElseThrow().value();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return this.getSoundSet().deathSound().value();
+		return this.getSoundSet().deathSound().orElseThrow().value();
 	}
 
 	protected CowSoundVariant getSoundSet() {

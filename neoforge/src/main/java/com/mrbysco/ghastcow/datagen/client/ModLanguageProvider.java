@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class ModLanguageProvider extends LanguageProvider {
 	public ModLanguageProvider(PackOutput packOutput) {
-		super(packOutput, Constants.MOD_ID, "en_us");
+		super(packOutput, "en_us");
 	}
 
 	@Override
