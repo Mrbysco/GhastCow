@@ -1,1 +1,1 @@
-* Fix loottable error in log
+* Update to 26.3
